@@ -1,4 +1,4 @@
-_File names and paths may vary depending on the environment. The following has been tested against Debian Buster with glibc 2.25._
+_File names and paths may vary depending on the environment. The following has been tested under Debian Buster with glibc 2.25._
 1. Install debugging symbols for `libc`:
 ```
 # apt install libc6-dbg
