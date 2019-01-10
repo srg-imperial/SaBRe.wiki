@@ -19,7 +19,7 @@ Reading symbols from /usr/lib/debug/.build-id/96/0b130afb79f35905edd2f1f7ecea58c
 $ gdb --args ./loader/run plugins/vstrace/libvstrace.so -- /bin/ls
 [...]
 (gdb) b loader.c:171 
-(gdb) c
+(gdb) r
 (gdb) info proc map
           Start Addr           End Addr       Size     Offset objfile
       0x7fffef979000     0x7fffef97b000     0x2000        0x0 
