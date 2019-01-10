@@ -14,11 +14,11 @@ _File names and paths may vary depending on the environment. The following has b
 $ gdb /lib64/ld-linux-x86-64.so.2
 Reading symbols from /usr/lib/debug/.build-id/96/0b130afb79f35905edd2f1f7ecea58c99da3ad.debug
 ```
-4. Launch Varan under GDB and look for `ld.so` in process mappings once it's been loaded:
+4. Launch SaBRe under GDB and look for `ld.so` in process mappings once it's been loaded:
 ```
-$ ./debug-leader.sh /usr/bin/dbus-uuidgen /usr/bin/dbus-uuidgen --  --help
+$ gdb --args ./loader/run plugins/vstrace/libvstrace.so -- /bin/ls
 [...]
-(gdb) b start_sandbox 
+(gdb) b loader.c:171 
 (gdb) c
 (gdb) info proc map
           Start Addr           End Addr       Size     Offset objfile
