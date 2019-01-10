@@ -9,4 +9,4 @@ For GCC, it translates into the following command-line flags:
 * MinSizeRel: `-Os -DNDEBUG`
 * RelWithDebInfo: `-O2 -g -DNDEBUG`
 
-However, in Varan, the flags for Debug are overwritten to be -ggdb3 in src/CMakeLists.txt
+However, in SaBRe, the flags for Debug are overridden to be `-ggdb3` in `loader/CMakeLists.txt`.
