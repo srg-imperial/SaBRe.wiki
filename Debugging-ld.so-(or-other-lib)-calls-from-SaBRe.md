@@ -3,7 +3,7 @@ _File names and paths may vary depending on the environment. The following has b
 ```
 # apt install libc6-dbg
 ```
-    1. Or for Ubuntu:
+  i. Or for Ubuntu:
 ```
 apt install glibc-source
 ```
