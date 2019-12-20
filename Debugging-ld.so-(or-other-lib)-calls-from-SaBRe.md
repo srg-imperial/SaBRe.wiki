@@ -3,10 +3,6 @@ _File names and paths may vary depending on the environment. The following has b
 ```
 # apt install libc6-dbg
 ```
-  i. Or for Ubuntu:
-```
-apt install glibc-source
-```
 2. Get `libc` sources:
     1. If necessary, enable source repositories by uncommenting the `deb-src` lines in `/etc/apt/sources.list`
     2. Install the sources:
