@@ -11,7 +11,7 @@ and unpack them:
 ```
 # cd /usr/src/glibc && tar xf glibc-2.30.tar.xz
 ```
-4. Launch SaBRe under GDB and look for `ld.so` in process mappings once it's been loaded:
+3. Launch SaBRe under GDB and look for `ld.so` in process mappings once it's been loaded:
 ```
 $ gdb --args ./loader/run plugins/vstrace/libvstrace.so -- /bin/ls
 [...]
@@ -28,15 +28,13 @@ $ gdb --args ./loader/run plugins/vstrace/libvstrace.so -- /bin/ls
 ```
 What we want is the start address of the mapping right before the first `ld`, i.e. `0x7fffef97b000`. This address is the actual start of the `ld` file. Its first 4096 bytes are anonymous (empty `objfile` column) because of the use of `mremap` in the rewriting process.
 
-5. Get the offset of the text section:
+4. Get the offset of the text section:
 ```
 $ objdump -hw /lib/x86_64-linux-gnu/ld-2.25.so | grep text | awk '{print $6}'
 00000aa0
 ```
-6. Compute the real load address of the text section: `0x7fffef97b000 + 0xaa0 = 0x7fffef97baa0`
-
-7. Instruct GDB where to find symbols and source files:
+5. Instruct GDB where to find symbols and source files:
 ```
-(gdb) add-symbol-file /usr/lib/debug/.build-id/96/0b130afb79f35905edd2f1f7ecea58c99da3ad.debug 0x7fffef97baa0
+(gdb) add-symbol-file /lib/x86_64-linux-gnu/ld-2.25.so 0x7fffef97b000 + 0xaa0
 (gdb) dir /usr/src/glibc-2.25/elf
 ```
