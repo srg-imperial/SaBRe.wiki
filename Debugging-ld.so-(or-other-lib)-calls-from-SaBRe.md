@@ -1,4 +1,4 @@
-_File names and paths may vary depending on the environment. The following has been tested under Debian Buster with glibc 2.25._
+_File names and paths may vary depending on the environment. The following has been tested under Debian Bullseye with glibc 2.30 for x86_64._
 1. Install debugging symbols for `libc`:
 ```
 # apt install libc6-dbg
@@ -6,6 +6,10 @@ _File names and paths may vary depending on the environment. The following has b
 2. Get `libc` sources:
 ```
 # apt install glibc-source
+```
+and unpack them:
+```
+# cd /usr/src/glibc && tar xf glibc-2.30.tar.xz
 ```
 3. Find the file containing the symbols for `ld.so`:
 ```
