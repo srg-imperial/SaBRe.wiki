@@ -11,11 +11,6 @@ and unpack them:
 ```
 # cd /usr/src/glibc && tar xf glibc-2.30.tar.xz
 ```
-3. Find the file containing the symbols for `ld.so`:
-```
-$ gdb /lib64/ld-linux-x86-64.so.2
-Reading symbols from /usr/lib/debug/.build-id/96/0b130afb79f35905edd2f1f7ecea58c99da3ad.debug
-```
 4. Launch SaBRe under GDB and look for `ld.so` in process mappings once it's been loaded:
 ```
 $ gdb --args ./loader/run plugins/vstrace/libvstrace.so -- /bin/ls
