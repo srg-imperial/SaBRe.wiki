@@ -4,10 +4,8 @@ _File names and paths may vary depending on the environment. The following has b
 # apt install libc6-dbg
 ```
 2. Get `libc` sources:
-    1. If necessary, enable source repositories by uncommenting the `deb-src` lines in `/etc/apt/sources.list`
-    2. Install the sources:
 ```
-# cd /usr/src && apt source libc6
+# apt install glibc-source
 ```
 3. Find the file containing the symbols for `ld.so`:
 ```
