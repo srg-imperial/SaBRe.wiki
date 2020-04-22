@@ -23,7 +23,7 @@ The basic steps to create a minimal working plugin are as follows:
 1. the loader is passed the path of the plugin (which is an ELF shared object)           
 2. the loader uses `dlopen()` to open the ELF and `dlsym()` to find `vx_init()`             
 3. the loader calls the `vx_init()`, providing the following arguments:                     
-  a) pointers to `argc` and `argv` -- both of them will be modified by the plugin                                                                               
+  a) pointers to `argc` and `argv`—both of them will be modified by the plugin                                                                               
   b) pointer to interception callback registration function to be called by the plugin                                                                   
   c) pointer to vDSO callback function to be populated by the plugin              
   d) pointer to syscall handler function to be populated by the plugin  
